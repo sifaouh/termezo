@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "termezo"
+version = "0.1.0"
+description = "TerMeZO: ternary sparse zeroth-order fine-tuning of BitNet models"
+readme = "README.md"
+requires-python = ">=3.11"
+# Dependencies are pinned in requirements.txt (torch comes from the CUDA 12.6 wheel index),
+# and that file installs this package too (the -e . line).
+dependencies = []
+
+[project.scripts]
+termezo-train = "termezo.main:main"
+termezo-gptq = "termezo.quant.gptq_latent:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

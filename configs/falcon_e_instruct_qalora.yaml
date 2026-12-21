@@ -1,0 +1,58 @@
+# ── Model ──────────────────────────────────────────────────────────────────────
+model_id: "tiiuae/Falcon-E-3B-Base"
+weight_precision: "bfloat16"
+
+# ── Task ───────────────────────────────────────────────────────────────────────
+task_name: "GSM8K"
+num_labels: 2
+max_len: 2048
+
+num_train: 0
+num_dev: 500
+num_eval: 0
+train_set_seed: null
+
+# ── Training ───────────────────────────────────────────────────────────────────
+training_mode: "QALoRAMeZO"
+seed: 0
+ft_epochs: 20
+ft_batch_size: 16
+ft_lr: 5.0e-6
+grad_accum_steps: 1
+eval_interval: 300
+lr_scheduler_type: "linear"
+
+# ── MeZO ───────────────────────────────────────────────────────────────────────
+num_perturb: 5
+epsilon: 1e-3
+perturbation_type: "Gaussian"
+
+# ── LoRA adapters (ternary-quantized) ──────────────────────────────────────────
+
+# ── No last-layer warmup / no concurrent last-layer BP: only adapters train ─────
+last_layer_warmup: false
+warmup_steps: 0
+warmup_frac: 0.001
+warmup_lr: 5e-4
+bp_for_last_layer: false
+last_layer_lr: 1e-3
+
+# ── Ternary / P∪Q machinery is unused here (base weights frozen, no P∪Q) ────────
+freeze_ternary_weights: false
+tune_gammas: false
+weight_fraction: null
+
+# ── BP optimiser (unused for MeZO) ─────────────────────────────────────────────
+optimizer: "adamw"
+
+# ── Model setup ───────────────────────────────────────────────────────────────
+classifier_head: false
+freeze_embed: false
+without_lm_head: false
+untie_lm_head: false
+
+# ── Paths ──────────────────────────────────────────────────────────────────────
+save_folder: "./"
+
+# ── Misc ───────────────────────────────────────────────────────────────────────
+is_interactive: false

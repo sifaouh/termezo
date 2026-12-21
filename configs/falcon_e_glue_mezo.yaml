@@ -1,0 +1,45 @@
+# ── Model ──────────────────────────────────────────────────────────────────────
+model_id: "tiiuae/Falcon-E-3B-Instruct"
+weight_precision: "bfloat16"  # float32 | float16 | bfloat16
+
+# ── Task ───────────────────────────────────────────────────────────────────────
+task_name: "SST2"             # SST2 | SST5 | RTE | MNLI | Copa | CB
+num_labels: 2
+max_len: 128
+
+num_train: 1000
+num_dev: 500
+num_eval: 1000
+train_set_seed: null
+
+# ── Training ───────────────────────────────────────────────────────────────────
+training_mode: "MeZO"         # MeZO | TerMeZO | QZO | FIMMeZO | SMeZO | QuZO | QALoRAMeZO | BP
+seed: 0
+ft_epochs: 8
+ft_batch_size: 32
+ft_lr: 5.0e-6
+grad_accum_steps: 1
+eval_interval: 50
+
+# ── MeZO ───────────────────────────────────────────────────────────────────────
+num_perturb: 5
+epsilon: 1e-3
+perturbation_type: "Gaussian"   # Rademacher | Gaussian
+
+# ── Last-layer warmup (BP on lm_head before MeZO kicks in) ────────────────────
+last_layer_warmup: false
+warmup_steps: 00
+warmup_frac: 0.001
+warmup_lr: 5e-4
+
+# ── Model setup ───────────────────────────────────────────────────────────────
+classifier_head: false
+freeze_embed: false
+save_model: false
+untie_lm_head: false
+
+# ── Paths ──────────────────────────────────────────────────────────────────────
+save_folder: "./"
+
+# ── Misc ───────────────────────────────────────────────────────────────────────
+is_interactive: false

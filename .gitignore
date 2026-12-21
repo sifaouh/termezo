@@ -1,0 +1,72 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.egg
+*.egg-info/
+dist/
+build/
+.eggs/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Logs
+*.log
+logs_*/
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb
+
+# Environments
+.env
+.venv/
+venv/
+env/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Model checkpoints & large outputs
+*.bin
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+checkpoints/
+
+# Results / figures (optional — remove if you want to track these)
+# results/
+# figures_*/
+
+# Data
+*.csv
+*.tsv
+*.json
+*.jsonl
+data/
+datasets/
+
+# Claude Code local settings
+.claude/
+
+# Figures, LaTeX, archives, summaries (keep local only)
+*.png
+*.jpg
+*.jpeg
+*.pdf
+*.svg
+*.tex
+*.zip
+*summary*
+*SUMMARY*
+rebuttal_figs/

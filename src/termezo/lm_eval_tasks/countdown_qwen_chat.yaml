@@ -1,0 +1,29 @@
+# Countdown for chat models (Qwen3, non-thinking): same held-out problems and verifier as
+# countdown_ternary_instruct.yaml, but the prompt is a bare user turn (run with
+# apply_chat_template=True, enable_thinking=False) and reasoning goes in <reasoning> tags,
+# since <think> is a Qwen3 special token. Matches src/termezo/tasks/countdown.py:CountdownQwenDataset.
+task: countdown_qwen_chat
+dataset_path: Jiayi-Pan/Countdown-Tasks-3to4
+output_type: generate_until
+training_split: train
+test_split: train
+process_docs: !function countdown_utils.take_heldout
+doc_to_text: !function countdown_utils.doc_to_text_chat
+doc_to_target: !function countdown_utils.doc_to_target
+target_delimiter: ""
+process_results: !function countdown_utils.process_results
+metric_list:
+  - metric: countdown_solve_rate
+    aggregation: mean
+    higher_is_better: true
+generation_kwargs:
+  until:
+    - "</answer>"
+    - "<|im_end|>"
+  do_sample: false
+  temperature: 0.0
+  max_gen_toks: 512
+repeats: 1
+num_fewshot: 0
+metadata:
+  version: 1.0
