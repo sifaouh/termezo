@@ -1,0 +1,55 @@
+# Countdown, scored with a verifier rather than exact-match.
+#
+# An instance ("make 98 from 44, 19, 35") has many valid solutions, so matching a
+# single reference completion would mark correct answers wrong. process_results
+# therefore re-parses the model's <answer> expression and checks it uses each
+# number exactly once and evaluates to the target - see countdown_utils.py.
+#
+# doc_to_text is a function, not a jinja string, so the benchmark prompt is built
+# by the same build_instruction() the SFT training data uses (see
+# src/termezo/tasks/countdown.py). This is the prompt/stop-sequence drift the
+# humaneval config warns about, avoided by construction rather than by convention.
+#
+# num_fewshot is 0 for the same reason as gsm8k_ternary_instruct.yaml: training
+# only ever shows one self-contained instruction/response pair, so a few-shot
+# prompt would test parsing of repeated blocks the model never saw.
+#
+# The upstream dataset ships a single "train" split, so process_docs carves off
+# the same tail slice CountdownDataset holds out, keeping the benchmark disjoint
+# from the training pool (which is taken from the head).
+task: countdown_ternary_instruct
+dataset_path: Jiayi-Pan/Countdown-Tasks-3to4
+output_type: generate_until
+training_split: train
+test_split: train
+process_docs: !function countdown_utils.take_heldout
+doc_to_text: !function countdown_utils.doc_to_text
+doc_to_target: !function countdown_utils.doc_to_target
+target_delimiter: ""
+process_results: !function countdown_utils.process_results
+metric_list:
+  - metric: countdown_solve_rate
+    aggregation: mean
+    higher_is_better: true
+generation_kwargs:
+  until:
+    # "</answer>" is the natural terminator for this format: a trained model emits
+    # ~70 tokens and stops here instead of running to max_gen_toks, which is most
+    # of the eval cost. lm-eval cuts *before* the stop string, so the closing tag
+    # is absent from the generation - countdown_utils.extract_expression handles
+    # an unterminated "<answer> ..." for exactly this reason.
+    - "</answer>"
+    - "Instruction:"
+    - "</s>"
+    - "<|im_end|>"
+  do_sample: false
+  temperature: 0.0
+  # Targets are <=87 tokens (p99 85), but untrained models ramble; keeping the cap
+  # high means baseline and fine-tuned checkpoints are scored under the identical
+  # budget, so a gain cannot be an artifact of a tighter cap. The stop sequence
+  # above is what makes this cheap for trained models.
+  max_gen_toks: 512
+repeats: 1
+num_fewshot: 0
+metadata:
+  version: 1.0

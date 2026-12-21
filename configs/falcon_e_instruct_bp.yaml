@@ -1,0 +1,46 @@
+# ── Model ──────────────────────────────────────────────────────────────────────
+model_id: "tiiuae/Falcon-E-3B-Instruct"
+weight_precision: "bfloat16"
+
+# ── Task ───────────────────────────────────────────────────────────────────────
+task_name: "GSM8K"
+max_len: 2048
+
+num_train: 0
+num_dev: 500
+num_eval: 0
+train_set_seed: null
+
+# ── Training (GSM8K's tuned values from test_ternary/configs/gsm8k.yml) ─────────
+training_mode: "BP"
+seed: 0
+ft_epochs: 5
+ft_batch_size: 8
+ft_lr: 1.0e-4
+grad_accum_steps: 1
+eval_interval: 300
+
+# ── BP optimiser ───────────────────────────────────────────────────────────────
+optimizer: "adamw"
+weight_decay: 0.0
+
+# ── Model setup ───────────────────────────────────────────────────────────────
+classifier_head: false
+freeze_embed: false
+save_model: false
+untie_lm_head: false
+
+# ── Task-accuracy eval (post-training, see Trainer.evaluate_task_accuracy) ──────
+skip_task_eval: false
+task_eval_limit: null
+
+# ── Paths ──────────────────────────────────────────────────────────────────────
+save_folder: "./"
+
+# ── Misc ───────────────────────────────────────────────────────────────────────
+is_interactive: false
+
+ternary_update_freq: 5
+ternary_epsilon: 1.0e-3
+weight_fraction: 0.05
+gamma_update_freq: 1

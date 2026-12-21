@@ -1,0 +1,61 @@
+# ── Model ──────────────────────────────────────────────────────────────────────
+model_id: "microsoft/bitnet-b1.58-2B-4T-bf16"
+weight_precision: "float32"
+
+# ── Task ───────────────────────────────────────────────────────────────────────
+task_name: "SST2"               # SST2 | RTE | MNLI | Copa | CB | BoolQ | MultiRC
+num_labels: 2
+max_len: 128
+
+num_train: 1000
+num_dev: 500
+num_eval: 1000
+train_set_seed: null
+
+# ── Training ───────────────────────────────────────────────────────────────────
+training_mode: "FIMMeZO"
+seed: 0
+ft_epochs: 8
+ft_batch_size: 16
+ft_lr: 1.0e-5
+grad_accum_steps: 1
+eval_interval: 100
+lr_scheduler_type: "linear"
+
+num_perturb: 5
+epsilon: 1e-3
+perturbation_type: "Gaussian"
+
+# ── Sparsity budget ────────────────────────────────────────────────────────────
+weight_fraction: 0.05
+
+# ── Fisher calibration for the ternary mask (WikiText-2, task-agnostic) ────────
+fisher_warmup_steps: 100
+fisher_block_size: 512
+fisher_batch_size: 8
+
+# ── Last-layer handling ───────────────────────────────────────────────────────
+lm_head_structured: false
+
+last_layer_warmup: false
+warmup_steps: 0
+bp_for_last_layer: false
+freeze_embeddings: false
+
+# ── Unused by FIMMeZO (kept so the key set matches the other GLUE configs) ─────
+optimizer: "adamw"
+tune_gammas: false
+freeze_ternary_weights: false
+
+# ── Model setup ───────────────────────────────────────────────────────────────
+classifier_head: false
+freeze_embed: false
+
+untie_lm_head: false
+save_model: false
+
+# ── Paths ──────────────────────────────────────────────────────────────────────
+save_folder: "./"
+
+# ── Misc ───────────────────────────────────────────────────────────────────────
+is_interactive: false

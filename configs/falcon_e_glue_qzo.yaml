@@ -1,0 +1,57 @@
+# ── Model ──────────────────────────────────────────────────────────────────────
+model_id: "tiiuae/Falcon-E-3B-Instruct"
+weight_precision: "bfloat16"
+
+# ── Task ───────────────────────────────────────────────────────────────────────
+task_name: "SST2"             # SST2 | SST5 | RTE | MNLI | Copa | CB
+num_labels: 2
+max_len: 1024
+
+num_train: 1000
+num_dev: 500
+num_eval: 1000
+train_set_seed: null
+
+# ── Training ───────────────────────────────────────────────────────────────────
+training_mode: "QZO"
+seed: 0
+ft_epochs: 8
+ft_batch_size: 32
+ft_lr: 5.0e-6
+grad_accum_steps: 1
+eval_interval: 50
+
+# ── MeZO ───────────────────────────────────────────────────────────────────────
+num_perturb: 5
+epsilon: 1e-3
+perturbation_type: "Gaussian"
+
+# ── Last-layer warmup ─────────────────────────────────────────────────────────
+last_layer_warmup: true
+warmup_steps: 200
+warmup_frac: 0.001
+warmup_lr: 5e-4
+
+# ── QZO: freeze ternary latent weights, only optimize γ scales + FP params ───
+freeze_ternary_weights: true
+gamma_update_freq: 1
+tune_gammas: true
+weight_fraction: 0.05
+lm_head_warmup_steps: 100
+freeze_embeddings: true
+
+# ── BP optimiser (unused) ──────────────────────────────────────────────────────
+optimizer: "adamw"
+weight_decay: 0.0
+
+# ── Model setup ───────────────────────────────────────────────────────────────
+classifier_head: false
+freeze_embed: false
+save_model: false
+untie_lm_head: false
+
+# ── Paths ──────────────────────────────────────────────────────────────────────
+save_folder: "./"
+
+# ── Misc ───────────────────────────────────────────────────────────────────────
+is_interactive: false

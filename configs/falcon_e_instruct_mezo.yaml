@@ -1,0 +1,45 @@
+# ── Model ──────────────────────────────────────────────────────────────────────
+model_id: "tiiuae/Falcon-E-3B-Base"
+weight_precision: "bfloat16"  # float32 | float16 | bfloat16
+
+# ── Task ───────────────────────────────────────────────────────────────────────
+task_name: "GSM8K"
+num_labels: 2
+max_len: 2048
+
+num_train: 0
+num_dev: 500
+num_eval: 0
+train_set_seed: null
+
+# ── Training ───────────────────────────────────────────────────────────────────
+training_mode: "MeZO"
+seed: 0
+ft_epochs: 20
+ft_batch_size: 16
+ft_lr: 5.0e-6
+grad_accum_steps: 1
+eval_interval: 300
+
+# ── MeZO ───────────────────────────────────────────────────────────────────────
+num_perturb: 5
+epsilon: 1e-3
+perturbation_type: "Gaussian"
+
+# ── No last-layer warmup: all FP params trainable, nothing untied ──────────────
+last_layer_warmup: false
+warmup_steps: 0
+warmup_frac: 0.001
+warmup_lr: 5e-4
+
+# ── Model setup ───────────────────────────────────────────────────────────────
+classifier_head: false
+freeze_embed: false
+save_model: true
+untie_lm_head: false
+
+# ── Paths ──────────────────────────────────────────────────────────────────────
+save_folder: "./"
+
+# ── Misc ───────────────────────────────────────────────────────────────────────
+is_interactive: false
